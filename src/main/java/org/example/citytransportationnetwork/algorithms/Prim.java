@@ -10,54 +10,47 @@ public class Prim {
         int operationsCount = 0;
         long startTime = System.nanoTime();
 
-        // Очередь с приоритетом для рёбер по возрастанию веса
         PriorityQueue<Edge> pq = new PriorityQueue<>(Comparator.comparingInt(Edge::getWeight));
         Set<String> inMST = new HashSet<>();
 
-        // Начинаем с первого ребра, добавляем первую вершину в MST
         inMST.add(nodes.get(0));
-        operationsCount++; // Операция добавления вершины в MST
+        operationsCount++;
 
-        // Добавляем все рёбра, исходящие от первой вершины в очередь
         for (Edge edge : edges) {
             if (edge.getFrom().equals(nodes.get(0)) || edge.getTo().equals(nodes.get(0))) {
                 pq.add(edge);
-                operationsCount++; // Операция добавления в очередь
+                operationsCount++;
             }
         }
 
-        // Алгоритм Прима: добавляем рёбра в MST
         while (!pq.isEmpty()) {
             Edge edge = pq.poll();
             String u = edge.getFrom();
             String v = edge.getTo();
 
-            // Извлечение ребра из очереди
-            operationsCount++; // Операция извлечения из очереди
+            operationsCount++;
 
-            // Если хотя бы одна вершина не в MST, добавляем это ребро
             if (inMST.contains(u) && !inMST.contains(v)) {
                 inMST.add(v);
                 mst.add(edge);
-                operationsCount++; // Операция добавления вершины в MST
+                operationsCount++;
             } else if (inMST.contains(v) && !inMST.contains(u)) {
                 inMST.add(u);
                 mst.add(edge);
-                operationsCount++; // Операция добавления вершины в MST
+                operationsCount++;
             }
 
-            // Добавляем новые рёбра, исходящие из недавно добавленной вершины
             for (Edge e : edges) {
                 if ((inMST.contains(e.getFrom()) && !inMST.contains(e.getTo())) ||
                         (inMST.contains(e.getTo()) && !inMST.contains(e.getFrom()))) {
                     pq.add(e);
-                    operationsCount++; // Операция добавления в очередь
+                    operationsCount++;
                 }
             }
         }
 
         long endTime = System.nanoTime();
-        long duration = (endTime - startTime) / 1000000; // Время выполнения в миллисекундах
+        long duration = (endTime - startTime) / 1000000;
 
         Map<String, Object> result = new HashMap<>();
         result.put("mst_edges", mst);
